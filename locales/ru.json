@@ -1,0 +1,14 @@
+{
+  "categories": {
+    "food": "Еда",
+    "games": "Игры",
+    "online_shopping": "Покупки в интернете",
+    "transport": "Транспорт",
+    "clothing": "Одежда",
+    "entertainment": "Развлечения",
+    "home": "Дом",
+    "subscriptions": "Подписки",
+    "education": "Образование",
+    "other": "Другое"
+  }
+}

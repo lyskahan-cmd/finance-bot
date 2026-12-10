@@ -1,0 +1,14 @@
+{
+  "categories": {
+    "food": "Food",
+    "games": "Games",
+    "online_shopping": "Online shopping",
+    "transport": "Transport",
+    "clothing": "Clothing",
+    "entertainment": "Entertainment",
+    "home": "Home",
+    "subscriptions": "Subscriptions",
+    "education": "Education",
+    "other": "Other"
+  }
+}
