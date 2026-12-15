@@ -1,14 +1,5 @@
 {
-  "categories": {
-    "food": "Food",
-    "games": "Games",
-    "online_shopping": "Online shopping",
-    "transport": "Transport",
-    "clothing": "Clothing",
-    "entertainment": "Entertainment",
-    "home": "Home",
-    "subscriptions": "Subscriptions",
-    "education": "Education",
-    "other": "Other"
-  }
+  "categories": {"food":"Food","games":"Games","online_shopping":"Online shopping","transport":"Transport","clothing":"Clothing","entertainment":"Entertainment","home":"Home","subscriptions":"Subscriptions","education":"Education","other":"Other"},
+  "onboarding": {"language_prompt":"Please select your language / Пожалуйста, выберите язык:","language_ru":"🇷🇺 Русский","language_en":"🇺🇸 English","rate_prompt":"Enter the rate: 1 RON = ? {currency}","rate_invalid":"Please enter a positive number, for example 0.12.","rate_saved":"Rate saved.","complete":"Setup is complete. Welcome!","paused":"Setup paused. Send /start whenever you are ready to continue.","back":"⬅️ Back","cancel":"✖️ Cancel"},
+  "menu": {"add_expense":"➕ Add Expense","savings":"💰 My Savings","previous_month":"📅 Previous Month","comparison":"📊 Comparison","converter":"💱 Currency Converter","settings":"⚙️ Settings","feature_later":"This option will be available in a later stage.","return_menu":"Use the menu below to continue."}
 }

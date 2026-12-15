@@ -1,1 +1,1 @@
-"""Telegram bot package; Telegram behavior is added in a later stage."""
+"""Telegram bot application package."""

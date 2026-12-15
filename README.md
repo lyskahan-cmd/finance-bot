@@ -1,58 +1,81 @@
-# Personal Finance Telegram Bot — Stage 1
+# Personal Finance Telegram Bot — Stages 1 and 2
 
-This stage creates the project's database foundation. It does **not** connect to Telegram yet. It uses Python, SQLite, SQLAlchemy, Alembic migrations, and pytest.
+This project contains the SQLite database foundation and Telegram language/rate onboarding. It uses Python 3.12+, aiogram 3, SQLAlchemy, Alembic, and pytest. Expense entry and the other menu features are reserved for later stages.
 
-## Requirements
+## 1. Install and prepare the project
 
-Install Python 3.12 or newer. Check with:
+Open Terminal and go to the project folder:
 
 ```bash
-python3 --version
+cd /Users/maxim/Documents/finance_bot
 ```
 
-The machine used to prepare this workspace has Python 3.9.6, below the requested version. The code uses modern Python type syntax and the project targets Python 3.12+. Please install Python 3.12+ (for example with the official Python installer) before running it. No system Python packages were installed.
-
-## Setup
-
-Open a terminal in the project folder and run:
+Create and activate a private Python environment, then install the project libraries:
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-cp .env.example .env
 ```
 
-The virtual environment keeps project libraries separate from your system Python. The default database is `finance_bot.db` in this folder. `.env` is ignored by Git; `.env.example` contains only a safe local default.
+This keeps the project libraries separate from system Python.
 
-## Create or update the database
+## 2. Create a Telegram bot token
+
+1. Open Telegram and search for **@BotFather** (the official bot-management account).
+2. Send `/newbot` and follow its prompts to choose a display name and a username ending in `bot`.
+3. BotFather will provide a secret token. Keep it private.
+4. Copy the example environment file and open `.env` in a text editor:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+5. Set the token on the `TELEGRAM_BOT_TOKEN` line in `.env`:
+
+   ```text
+   TELEGRAM_BOT_TOKEN=paste_your_token_here
+   ```
+
+   Do not include quote marks. The `.env` file is ignored by Git; never send or publish it. The example file contains no real token.
+
+## 3. Initialize the database
+
+The bot applies pending Alembic migrations when it starts. To create or update the database separately, run:
 
 ```bash
 alembic upgrade head
 ```
 
-This applies the checked-in initial migration and creates the tables. When the schema changes in a future stage, create a migration with `alembic revision --autogenerate -m "describe change"`, inspect the generated file, then apply it with `alembic upgrade head`.
+The default database file is `finance_bot.db` in the project folder. You can optionally set another `DATABASE_URL` in `.env`.
 
-## Run the project
+## 4. Start the Telegram bot
+
+With `.venv` active and the token saved in `.env`, run:
 
 ```bash
 python main.py
 ```
 
-This checks that the database is ready. Telegram polling and bot commands are intentionally for a later stage.
+Open your bot in Telegram and send `/start`. A new user sees the language buttons. After choosing a language, enter the four rates one at a time. Rates are never downloaded from the internet. If setup is interrupted, send `/start` again and the bot asks for the first rate still missing. Returning users keep their saved language and are not asked to choose again.
 
-## Run tests
+When onboarding finishes, the bot shows the localized main menu. Menu actions are placeholders at this stage; expense management is not implemented yet.
+
+## 5. Try both languages and run automated tests
+
+To see language selection manually, start a chat with your bot and send `/start`, then select **Русский** or **English**. For a second-language check, use a second Telegram account or reset only a test database. Automated tests exercise both languages with mocked Telegram updates and do not need a real Telegram account or token.
+
+Run all tests with:
 
 ```bash
-pytest
+python -m pytest
 ```
 
-The tests use a fresh in-memory SQLite database, so they do not touch your local `finance_bot.db`.
+The tests use temporary databases and do not alter your personal `finance_bot.db`.
 
 ## Data design
 
-- RON is recorded as integer bani (for example, 12.50 RON is `1250`). Use `Decimal` to convert bani for display: `Decimal(amount_minor) / Decimal(100)`.
-- Savings deposits and withdrawals are separate rows from expenses. Savings balance is deposits minus withdrawals.
-- Rates are stored and returned as `Decimal`; pass decimal strings such as `"0.2345"`, never floats. Updating a rate changes only the current rate row, not past financial transactions.
-- Categories use stable codes such as `online_shopping`. Russian and English display labels live in `locales/`.
-- Foreign keys prevent deleting a user while they have expenses, savings, or rates. Deleting expense history removes only that user's expense rows.
+- RON is recorded as integer bani. Rates are parsed and stored as `Decimal` values.
+- The selected language and each exchange rate are saved per user.
+- Each rate is stored as the user enters it. This database-backed progress lets `/start` resume setup after a bot restart.
+- Display translations come from `locales/ru.json` and `locales/en.json`; category codes remain stable database identifiers.

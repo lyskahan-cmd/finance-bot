@@ -1,14 +1,5 @@
 {
-  "categories": {
-    "food": "Еда",
-    "games": "Игры",
-    "online_shopping": "Покупки в интернете",
-    "transport": "Транспорт",
-    "clothing": "Одежда",
-    "entertainment": "Развлечения",
-    "home": "Дом",
-    "subscriptions": "Подписки",
-    "education": "Образование",
-    "other": "Другое"
-  }
+  "categories": {"food":"Еда","games":"Игры","online_shopping":"Покупки в интернете","transport":"Транспорт","clothing":"Одежда","entertainment":"Развлечения","home":"Дом","subscriptions":"Подписки","education":"Образование","other":"Другое"},
+  "onboarding": {"language_prompt":"Пожалуйста, выберите язык / Please select your language:","language_ru":"🇷🇺 Русский","language_en":"🇺🇸 English","rate_prompt":"Введите курс: 1 RON = ? {currency}","rate_invalid":"Пожалуйста, введите положительное число, например 0.12.","rate_saved":"Курс сохранён.","complete":"Настройка завершена. Добро пожаловать!","paused":"Настройка приостановлена. Отправьте /start, чтобы продолжить.","back":"⬅️ Назад","cancel":"✖️ Отмена"},
+  "menu": {"add_expense":"➕ Добавить расход","savings":"💰 Мои накопления","previous_month":"📅 Прошлый месяц","comparison":"📊 Сравнение","converter":"💱 Конвертер валют","settings":"⚙️ Настройки","feature_later":"Этот раздел будет доступен на следующем этапе.","return_menu":"Выберите действие в меню ниже."}
 }
